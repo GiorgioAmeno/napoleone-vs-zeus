@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Napoleone VS Zeus</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(#f7d046, #f28c28);
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        margin-top: 20px;
+        color: #2c2c54;
+    }
+
+    .arena {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        margin-top: 40px;
+    }
+
+    .fighter {
+        width: 200px;
+        padding: 20px;
+        border-radius: 15px;
+        background: #fff3;
+        transition: transform 0.3s;
+    }
+
+    .fighter img {
+        width: 150px;
+    }
+
+    .hp {
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    .controls {
+        margin-top: 40px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 10px 15px;
+        margin: 10px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #2c2c54;
+        color: white;
+    }
+
+    button:hover {
+        background: #40407a;
+    }
+
+    .log {
+        margin-top: 30px;
+        font-size: 18px;
+        min-height: 40px;
+        color: #2c2c54;
+    }
+
+    .attack {
+        transform: translateX(20px);
+    }
+
+    .hit {
+        animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+        0% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        50% { transform: translateX(5px); }
+        75% { transform: translateX(-5px); }
+        100% { transform: translateX(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🥊 Napoleone VS Zeus ⚡</h1>
+
+<div class="arena">
+    <div class="fighter" id="napoleon">
+        <h2>Napoleone</h2>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Jacques-Louis_David_-_Napoleon_Crossing_the_Alps_-_Google_Art_Project.jpg">
+        <div class="hp">HP: <span id="hpN">5</span></div>
+    </div>
+
+    <div class="fighter" id="zeus">
+        <h2>Zeus</h2>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Zeus_smyrna_Louvre_Ma13.jpg">
+        <div class="hp">HP: <span id="hpZ">5</span></div>
+    </div>
+</div>
+
+<div class="controls">
+    <p>Scegli la mossa di Napoleone:</p>
+    <button onclick="play('attacco')">⚔️ Attacco</button>
+    <button onclick="play('difesa')">🛡️ Difesa</button>
+    <button onclick="play('strategia')">🧠 Strategia</button>
+</div>
+
+<div class="log" id="log"></div>
+
+<script>
+let hpN = 5;
+let hpZ = 5;
+
+const rules = {
+    attacco: "strategia",
+    strategia: "difesa",
+    difesa: "attacco"
+};
+
+function play(playerMove) {
+    if (hpN <= 0 || hpZ <= 0) return;
+
+    const moves = ["attacco", "difesa", "strategia"];
+    const zeusMove = moves[Math.floor(Math.random() * 3)];
+
+    document.getElementById("log").innerText =
+        `Napoleone usa ${playerMove} — Zeus usa ${zeusMove}`;
+
+    animateFight();
+
+    if (playerMove === zeusMove) return;
+
+    if (rules[playerMove] === zeusMove) {
+        hpZ--;
+        document.getElementById("hpZ").innerText = hpZ;
+        hit("zeus");
+    } else {
+        hpN--;
+        document.getElementById("hpN").innerText = hpN;
+        hit("napoleon");
+    }
+
+    checkEnd();
+}
+
+function animateFight() {
+    document.getElementById("napoleon").classList.add("attack");
+    setTimeout(() => {
+        document.getElementById("napoleon").classList.remove("attack");
+    }, 300);
+}
+
+function hit(id) {
+    const el = document.getElementById(id);
+    el.classList.add("hit");
+    setTimeout(() => el.classList.remove("hit"), 300);
+}
+
+function checkEnd() {
+    if (hpZ <= 0) {
+        document.getElementById("log").innerText = "🏆 Napoleone conquista l'Olimpo!";
+    }
+    if (hpN <= 0) {
+        document.getElementById("log").innerText = "⚡ Zeus schiaccia Napoleone!";
+    }
+}
+</script>
+
+</body>
+</html>
